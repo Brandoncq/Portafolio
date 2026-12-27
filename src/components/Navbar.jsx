@@ -1,93 +1,101 @@
 import { useEffect, useState } from "react";
+import Icon from "./Icon";
+
+const links = [
+  { id: "about-experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "education", label: "Education" },
+];
 
 export default function Navbar() {
-  const [activeSection, setActiveSection] = useState("about-experience");
-
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const [active, setActive] = useState("");
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const sections = ["about-experience", "projects", "skills", "contact"];
-
+    // A section is active while it crosses the middle of the viewport
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
+          if (entry.isIntersecting) setActive(entry.target.id);
         });
       },
-      {
-        threshold: 0.6,
-        rootMargin: "-80px 0px 0px 0px", // compensa navbar fijo
-      },
+      { rootMargin: "-50% 0px -50% 0px" },
     );
 
-    sections.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+    document
+      .querySelectorAll("main > section[id]")
+      .forEach((section) => observer.observe(section));
 
     return () => observer.disconnect();
   }, []);
 
-  const getLinkClass = (section) =>
-    `font-['Manrope'] font-bold tracking-tight transition-all ${
-      activeSection === section
-        ? "text-[#001f3f] border-b-2 border-[#001f3f] pb-1"
-        : "text-[#43474e] hover:text-[#001f3f]"
-    }`;
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-[#f9f9fe]/80 backdrop-blur-md shadow-[0_20px_40px_rgba(0,31,63,0.06)]">
-      <div className="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
-        {/* Logo */}
-        <div className="text-xl font-extrabold tracking-tighter text-[#001f3f] font-['Manrope']">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-page">
+      <nav
+        aria-label="Main"
+        className="container-page flex h-16 items-center justify-between"
+      >
+        <a href="#top" translate="no" className="text-lg font-bold">
           Davis Ccoica
-        </div>
+        </a>
 
-        {/* Links */}
-        <div className="hidden md:flex items-center gap-8 select-none">
-          <button
-            onClick={() => scrollToSection("about-experience")}
-            className={getLinkClass("about-experience")}
-          >
-            About & Experience
-          </button>
-
-          <button
-            onClick={() => scrollToSection("projects")}
-            className={getLinkClass("projects")}
-          >
-            Projects
-          </button>
-
-          <button
-            onClick={() => scrollToSection("skills")}
-            className={getLinkClass("skills")}
-          >
-            Skills
-          </button>
-        </div>
-
-        {/* CTA */}
-        <div className="flex items-center gap-4 select-none">
-          <button
-            onClick={() => scrollToSection("contact")}
-            className={`px-6 py-2 rounded-lg font-bold transition-all active:scale-95 ${
-              activeSection === "contact"
-                ? "bg-[#001f3f] text-white"
-                : "bg-primary-container text-on-primary hover:opacity-90"
-            }`}
-          >
+        <div className="hidden items-center gap-8 md:flex">
+          {links.map(({ id, label }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={active === id ? "true" : undefined}
+              className={`py-2 text-[15px] font-medium transition-colors duration-150 hover:text-ink ${
+                active === id ? "text-ink" : "text-muted"
+              }`}
+            >
+              {label}
+            </a>
+          ))}
+          <a href="#contact" className="btn-primary !h-9 !px-4 !text-[15px]">
             Contact
-          </button>
+          </a>
         </div>
-      </div>
-    </nav>
+
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          className="-mr-3 grid h-11 w-11 place-items-center rounded-lg md:hidden"
+        >
+          <Icon name={open ? "close" : "menu"} />
+        </button>
+      </nav>
+
+      {open && (
+        <div
+          id="mobile-menu"
+          className="container-page border-t border-line pb-4 pt-2 md:hidden"
+        >
+          {[...links, { id: "contact", label: "Contact" }].map(
+            ({ id, label }) => (
+              <a
+                key={id}
+                href={`#${id}`}
+                onClick={() => setOpen(false)}
+                className="flex h-12 items-center text-lg font-medium"
+              >
+                {label}
+              </a>
+            ),
+          )}
+        </div>
+      )}
+    </header>
   );
 }

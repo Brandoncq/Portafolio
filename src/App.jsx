@@ -1,4 +1,3 @@
-import "./assets/index.css";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -9,7 +8,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 function App() {
   return (
-    <div className="w-full bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary">
+    <div className="selection:bg-ink selection:text-white">
       <Navbar />
       <main>
         <Hero />
