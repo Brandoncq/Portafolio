@@ -1,3 +1,5 @@
+import Title from "./Title";
+
 const capabilities = [
   {
     title: "Backend and data",
@@ -37,7 +39,7 @@ export default function Skills() {
       <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <h2 className="section-title">What I bring to a project</h2>
+            <Title>What I bring to a project</Title>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-[#b4c3d4]">
               I start with the problem, then choose the tools that keep the
               system simple, fast and maintainable. I take ownership from start

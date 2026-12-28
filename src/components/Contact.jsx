@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
 import emailjs from "@emailjs/browser";
 import { EMAIL, GITHUB, LINKEDIN } from "../data/links";
+import Title from "./Title";
 
 const IDLE = { type: "idle", message: "" };
 
@@ -70,7 +71,7 @@ export default function Contact({ service, template, publickey, captcha }) {
     >
       <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
-          <h2 className="section-title">Tell me what you need to build</h2>
+          <Title>Tell me what you need to build</Title>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-soft">
             Write about a project, a job or a collaboration. You can also reach
             me directly.

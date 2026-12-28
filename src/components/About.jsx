@@ -1,4 +1,5 @@
 import { experience } from "../data/experience";
+import Title from "./Title";
 
 export default function About() {
   return (
@@ -9,7 +10,7 @@ export default function About() {
       <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <h2 className="section-title">Experience</h2>
+            <Title>Experience</Title>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-soft lg:max-w-xs">
               I build and maintain systems that are already in production:
               backend services, real-time applications and platforms with many

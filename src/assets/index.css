@@ -71,21 +71,57 @@ dialog::backdrop {
   background: rgba(0, 31, 63, 0.6);
 }
 
-dialog[open] {
-  animation: modal-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+/* A project card turns into its case study and back (see src/morph.js) */
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.3, 0.8, 0.2, 1);
 }
 
-dialog[open]::backdrop {
-  animation: fade-in 0.35s ease-out;
+::view-transition-old(project),
+::view-transition-new(project),
+::view-transition-old(project-cover),
+::view-transition-new(project-cover) {
+  height: 100%;
+  overflow: clip;
+  object-fit: cover;
+}
+
+/* The text keeps its size and changes quickly, so it never looks stretched */
+::view-transition-old(project-text),
+::view-transition-new(project-text) {
+  width: auto;
+}
+
+::view-transition-old(project-text) {
+  animation-duration: 0.12s;
+}
+
+::view-transition-new(project-text) {
+  animation-duration: 0.25s;
+  animation-delay: 0.2s;
 }
 
 dialog[data-closing] {
   pointer-events: none;
-  animation: modal-out 0.25s ease-in forwards;
 }
 
-dialog[data-closing]::backdrop {
-  animation: fade-out 0.25s ease-in forwards;
+/* Browsers without View Transitions fade and scale the dialog instead */
+@supports not (view-transition-name: none) {
+  dialog[open] {
+    animation: modal-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  dialog[open]::backdrop {
+    animation: fade-in 0.35s ease-out;
+  }
+
+  dialog[data-closing] {
+    animation: modal-out 0.25s ease-in forwards;
+  }
+
+  dialog[data-closing]::backdrop {
+    animation: fade-out 0.25s ease-in forwards;
+  }
 }
 
 @keyframes modal-in {
@@ -111,6 +147,53 @@ dialog[data-closing]::backdrop {
 @keyframes fade-out {
   to {
     opacity: 0;
+  }
+}
+
+/* The hero image comes closer while the text leaves first */
+@supports (animation-timeline: scroll()) {
+  .hero-image {
+    transform-origin: 85% 100%;
+    animation: approach linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100svh;
+  }
+
+  .hero-text {
+    animation: leave linear both;
+    animation-timeline: scroll(root);
+    animation-range: 10svh 60svh;
+  }
+}
+
+@keyframes approach {
+  to {
+    transform: translateY(5%) scale(1.15);
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateY(-48px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .title > span {
+    display: inline-block;
+    clip-path: inset(-0.1em -0.1em -0.2em);
+  }
+
+  .title > span > span {
+    display: inline-block;
+    transform: translateY(130%);
+  }
+
+  .title[data-shown] > span > span {
+    transform: none;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--line, 0) * 0.1s);
   }
 }
 

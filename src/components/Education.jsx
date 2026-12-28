@@ -1,9 +1,11 @@
+import Title from "./Title";
+
 export default function Education() {
   return (
     <section id="education" className="py-20 md:py-28">
       <div className="container-page grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-6">
-          <h2 className="section-title">Education</h2>
+          <Title>Education</Title>
           <h3 className="mt-8 text-xl font-semibold">
             Bachelor&apos;s Degree in Computer Engineering
           </h3>

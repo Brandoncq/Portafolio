@@ -13,11 +13,11 @@ export default function Hero() {
         <img
           src="hero-mobile.webp"
           alt="Terracotta architecture with stepped walls, a slender arch and a fountain reflected in calm water"
-          className="absolute inset-0 h-full w-full object-cover object-bottom lg:object-[80%_100%] xl:object-right-bottom"
+          className="hero-image absolute inset-0 h-full w-full object-cover object-bottom lg:object-[80%_100%] xl:object-right-bottom"
         />
       </picture>
 
-      <div className="container-page relative pt-28 lg:pt-[clamp(104px,18svh,200px)]">
+      <div className="hero-text container-page relative pt-28 lg:pt-[clamp(104px,18svh,200px)]">
         <div className="enter max-w-lg lg:max-w-md xl:max-w-lg">
           <h1
             translate="no"

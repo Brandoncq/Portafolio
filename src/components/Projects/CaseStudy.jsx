@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import Icon from "../Icon";
 import { projects } from "../../data/projects";
+import { canMorph, reducedMotion } from "../../morph";
 
 const iconButton =
   "grid h-11 w-11 place-items-center rounded-lg border border-line bg-card transition-colors duration-150 hover:bg-raised";
@@ -10,9 +11,6 @@ const tile = "bg-card p-6 xl:px-8";
 // Same frame for the browser and the phone
 const frame =
   "bg-[#e3e7ec] p-1 shadow-device ring-1 ring-ink/15 lg:p-1.5";
-
-const reducedMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Keyframes that bring the content in from one side (1 right, -1 left)
 const slide = (side) => [
@@ -72,14 +70,18 @@ export default function CaseStudy({ index, onSelect, onClose }) {
     });
   }, [index]);
 
-  // Plays the closing animation (see index.css) before removing the dialog.
-  // With reduced motion there is nothing to wait for and it closes at once.
+  // Hands over the top of the case study, so it can turn back into its card.
+  // Browsers without View Transitions play the animation in index.css first.
   const close = () => {
     const element = dialog.current;
     if ("closing" in element.dataset) return;
     element.dataset.closing = "";
+    if (canMorph()) {
+      onClose(content.current.scrollTop < 40 ? grid.current.children[0] : null);
+      return;
+    }
     Promise.allSettled(element.getAnimations().map((a) => a.finished)).then(
-      onClose,
+      () => onClose(null),
     );
   };
 

@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import CaseStudy from "./Projects/CaseStudy";
 import Icon from "./Icon";
 import { projects } from "../data/projects";
+import { canMorph, morph } from "../morph";
+import Title from "./Title";
 
 // Place of each project in the mosaic, in the order of src/data/projects.js.
 // Tablets get two columns, desktops twelve columns with rows of equal height.
@@ -70,23 +72,49 @@ function ProjectCard({ project, className, wide, onOpen }) {
 
 export default function Projects() {
   const [selected, setSelected] = useState(null);
+  const grid = useRef(null);
+
+  const open = (i) => {
+    if (!canMorph()) return setSelected(i);
+    morph(
+      grid.current.children[i],
+      () => setSelected(i),
+      () => document.querySelector("dialog .blend"),
+    );
+  };
+
+  // The photo goes back to its card when both ends are on screen
+  const close = (box) => {
+    if (!canMorph()) return setSelected(null);
+    const card = grid.current.children[selected];
+    const { top, bottom } = card.getBoundingClientRect();
+    const visible = bottom > 120 && top < window.innerHeight - 120;
+    morph(
+      visible ? box : null,
+      () => setSelected(null),
+      () => card,
+    );
+  };
 
   return (
     <section id="projects" className="border-t border-line py-20 md:py-28">
       <div className="container-page">
-        <h2 className="section-title">Projects</h2>
+        <Title>Projects</Title>
         <p className="mt-4 max-w-xl text-lg leading-relaxed text-soft">
           Client work, university research and things I built on my own
         </p>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:auto-rows-[260px] lg:grid-cols-12">
+        <div
+          ref={grid}
+          className="mt-12 grid gap-4 md:grid-cols-2 lg:auto-rows-[260px] lg:grid-cols-12"
+        >
           {projects.map((project, i) => (
             <ProjectCard
               key={project.name}
               project={project}
               className={layout[i] ?? "lg:col-span-6 lg:row-span-2"}
               wide={i === 4}
-              onOpen={() => setSelected(i)}
+              onOpen={() => open(i)}
             />
           ))}
         </div>
@@ -96,7 +124,7 @@ export default function Projects() {
         <CaseStudy
           index={selected}
           onSelect={setSelected}
-          onClose={() => setSelected(null)}
+          onClose={close}
         />
       )}
     </section>
