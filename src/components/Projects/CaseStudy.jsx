@@ -12,6 +12,28 @@ const tile = "bg-card p-6 xl:px-8";
 const frame =
   "bg-[#e3e7ec] p-1 shadow-device ring-1 ring-ink/15 lg:p-1.5";
 
+function Phone({ src, alt, focus = "left top", className }) {
+  return (
+    <div
+      className={`${frame} shrink-0 rounded-3xl sm:rounded-2xl lg:rounded-3xl ${className}`}
+    >
+      <div
+        aria-hidden="true"
+        className="flex h-4 items-center justify-center pb-1 sm:h-3 lg:h-4"
+      >
+        <span className="h-1 w-1/5 rounded-full bg-[#a3adb9]" />
+      </div>
+      <img
+        key={src}
+        src={src}
+        alt={alt}
+        style={{ objectPosition: focus }}
+        className="block aspect-[9/19.5] w-full rounded-[18px] object-cover sm:rounded-[10px] lg:rounded-[18px]"
+      />
+    </div>
+  );
+}
+
 // Keyframes that bring the content in from one side (1 right, -1 left)
 const slide = (side) => [
   { opacity: 0, transform: `translateX(${side * 48}px)` },
@@ -65,8 +87,9 @@ export default function CaseStudy({ index, onSelect, onClose }) {
   // Loads the neighbours ahead, so they do not slide in empty
   useEffect(() => {
     [index + 1, index - 1 + projects.length].forEach((i) => {
-      const { cover, desktop, mobile } = projects[i % projects.length];
-      [cover, desktop, mobile].forEach((src) => (new Image().src = src));
+      const { cover, desktop, mobile, phones } = projects[i % projects.length];
+      const screens = phones ? phones.map(({ src }) => src) : [desktop, mobile];
+      [cover, ...screens].forEach((src) => (new Image().src = src));
     });
   }, [index]);
 
@@ -210,19 +233,32 @@ export default function CaseStudy({ index, onSelect, onClose }) {
               </p>
               {!project.link && (
                 <p className="mt-4 text-sm text-muted">
-                  Private project, no public link
+                  {project.note ?? "Private project, no public link"}
                 </p>
               )}
             </div>
 
-            {/* Both screenshots share one tile and sit inside a device, so they
+            {/* All screenshots share one tile and sit inside a device, so they
                 read as screens and not as more cards of the grid */}
             <div
-              className="p-4 sm:p-8 lg:col-span-12 xl:p-12"
+              className="min-w-0 p-4 sm:p-8 lg:col-span-12 xl:p-12"
               style={{
                 backgroundColor: `color-mix(in srgb, ${project.tone} 24%, white)`,
               }}
             >
+              {project.phones ? (
+                // Side by side; on a phone the row scrolls sideways
+                <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[20%] pb-8 pt-2 sm:mx-auto sm:max-w-[900px] sm:justify-between sm:gap-8 sm:overflow-visible sm:p-0">
+                  {project.phones.map(({ src, alt }) => (
+                    <Phone
+                      key={src}
+                      src={src}
+                      alt={`${project.name}, ${alt}`}
+                      className="w-[54vw] snap-center sm:w-auto sm:flex-1 sm:shrink"
+                    />
+                  ))}
+                </div>
+              ) : (
               <div className="mx-auto flex max-w-[1120px] flex-col items-center gap-6 sm:flex-row sm:items-end sm:gap-0">
                 <div className={`${frame} w-full rounded-xl sm:w-[85%]`}>
                   <div
@@ -240,23 +276,14 @@ export default function CaseStudy({ index, onSelect, onClose }) {
                     className="block w-full rounded-lg"
                   />
                 </div>
-                <div className={`${frame} w-3/5 shrink-0 rounded-3xl sm:-mb-4 sm:-ml-[5%] sm:w-[20%] sm:rounded-2xl lg:rounded-3xl`}
-                >
-                  <div
-                    aria-hidden="true"
-                    className="flex h-4 items-center justify-center pb-1 sm:h-3 lg:h-4"
-                  >
-                    <span className="h-1 w-1/5 rounded-full bg-[#a3adb9]" />
-                  </div>
-                  <img
-                    key={project.mobile}
-                    src={project.mobile}
-                    alt={`${project.name} on mobile`}
-                    style={{ objectPosition: project.mobileFocus ?? "left top" }}
-                    className="block aspect-[9/19.5] w-full rounded-[18px] object-cover sm:rounded-[10px] lg:rounded-[18px]"
-                  />
-                </div>
+                <Phone
+                  src={project.mobile}
+                  alt={`${project.name} on mobile`}
+                  focus={project.mobileFocus}
+                  className="w-3/5 sm:-mb-4 sm:-ml-[5%] sm:w-[20%]"
+                />
               </div>
+              )}
             </div>
 
             <button

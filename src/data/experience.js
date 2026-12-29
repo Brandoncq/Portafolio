@@ -1,26 +1,26 @@
 export const experience = [
   {
     company: "Rivercon",
-    role: "Full Stack Developer & Systems Analyst",
+    role: "Full Stack Developer",
     period: "Mar 2026 – Present",
     summary:
-      "Maintaining and optimizing enterprise systems in production that connect backend services, mobile applications and SAP. I find and resolve critical issues and keep the systems stable in live environments.",
-    tech: ["Flutter", "PHP", "SAP", "Node.js"],
+      "I develop and maintain web and mobile applications connected to SAP, already in production. I built order management modules that streamlined internal processes, and I fix issues on live systems.",
+    tech: ["Flutter", "React", "PHP", "SAP"],
   },
   {
     company: "N&V Soluciones E.I.R.L.",
     role: "Full Stack Developer",
     period: "Jun 2025 – Feb 2026",
     summary:
-      "Designed and developed backend systems for high-concurrency environments. Optimized data processing for 1,000+ business records and added real-time communication with WebSockets.",
-    tech: ["WebSockets", "Node.js", "PostgreSQL"],
+      "Built a municipal inspection platform that manages 1,000+ business records and reduced manual work. Also built a system where citizen complaints arrive in real time through WebSockets.",
+    tech: ["React", "Node.js", "PostgreSQL", "WebSockets"],
   },
   {
     company: "Neon HouseLED",
     role: "Full Stack Developer",
-    period: "Feb 2025 – Jun 2025",
+    period: "Feb 2025 – May 2025",
     summary:
-      "Modernized the application architecture with Next.js, reducing page load times and improving SEO.",
+      "Refactored 5 internal modules with Laravel and Next.js and reduced load times across more than 6 key modules. Named Employee of the Month in April 2025.",
     tech: ["Laravel", "Next.js", "Tailwind CSS"],
   },
 ];

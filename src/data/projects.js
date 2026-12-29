@@ -8,19 +8,22 @@ export const projects = [
     color: "#4b2438",
     tone: "#74404f",
     client: "University research program",
-    description: "Tourism platform with dynamic maps and route generation",
+    description: "Tourism guide to Tacna with live maps and walking routes",
     details:
-      "Developed a web and mobile tourism platform with interactive maps and dynamic route generation. Optimized how images and 360° content are delivered, along with backend performance, so it runs smoothly across devices.",
+      "A Next.js admin panel and a React Native app share one API and one database. The app draws a walking route from the visitor to any place and keeps favorites on the phone. Uploaded photos are converted to WebP and cached, so they load faster on mobile data.",
     impact:
-      "Visitors get optimized multimedia content and efficient routes on both web and mobile.",
-    tech: ["Next.js", "PostgreSQL", "Mapbox", "React Native"],
+      "27 tourist sites mapped, each with its own 360° video. The Android app is on Google Play with 100+ downloads.",
+    tech: ["Next.js", "React Native", "MySQL", "Mapbox", "SQLite", "Nginx"],
     cover: "tamatacna.webp",
     focus: "50% 17%",
     coverAlt:
       "Illustration of the Parabolic Arch and other landmarks of Tacna",
-    desktop: "tamatacna_map.webp",
-    mobile: "tamatacna_mobile.webp",
-    mobileFocus: "center",
+    // A phone app, so it shows three phones instead of a desktop and a phone
+    phones: [
+      { src: "tamatacna_list.webp", alt: "list of tourist sites" },
+      { src: "tamatacna_place.webp", alt: "page of the Cathedral of Tacna" },
+      { src: "tamatacna_mobile.webp", alt: "walking route on the map" },
+    ],
     link: {
       label: "View on Google Play",
       href: "https://play.google.com/store/apps/details?id=com.silverhunk.tamatacnaguia",
@@ -31,11 +34,11 @@ export const projects = [
     color: "#24495a",
     tone: "#3d6675",
     client: "DEC S.A.C.",
-    description: "Real-time geolocation tracking with anti-fraud validation",
+    description: "Field surveys that can only be sent from the right place",
     details:
-      "Built a field data collection platform with real-time geolocation tracking and map-based monitoring using Leaflet. Each submission is validated against a 20 m radius to confirm the surveyor was on site.",
+      "I built most of this platform as part of a team. Surveyors answer from their phones while supervisors follow them on a live map. The hardest part was the weak signal in the areas where they worked, so each survey is saved on the phone and sent when the connection comes back.",
     impact:
-      "Location checks reduced fraudulent submissions and made the field data more reliable.",
+      "A survey cannot be sent from more than 20\u00a0m away from its assigned point, so answers filled in from somewhere else are blocked.",
     tech: ["Laravel", "MySQL", "Leaflet", "JavaScript"],
     cover: "survey.webp",
     focus: "50% 40%",
@@ -49,12 +52,12 @@ export const projects = [
     color: "#5e2822",
     tone: "#8e4534",
     client: "DEC S.A.C.",
-    description: "Role-based editorial workflow for controlled publishing",
+    description: "Field reports that go out only after approval",
     details:
-      "Designed and implemented a content management system with a structured approval workflow. Reporters, editors and admins each have their own access, so nothing is published without review.",
+      "Reporters send what they see from their phones, with photos, links and, for protests and roadblocks, their GPS location. An admin approves or rejects each report and picks who receives it. Those people get a text message and an email, read the report and leave their comments.",
     impact:
-      "Role-based validation and approvals reduced publishing errors and made the editorial process more efficient.",
-    tech: ["Laravel", "Vite", "Tailwind CSS", "MySQL"],
+      "Readers only see reports that were approved and assigned to them. Every text message is logged as sent or failed, and any report can be downloaded as Word or PDF.",
+    tech: ["Laravel", "MySQL", "Twilio", "Tailwind CSS"],
     cover: "news.webp",
     focus: "50% 65%",
     coverAlt:
@@ -63,38 +66,35 @@ export const projects = [
     mobile: "news_mobile.webp",
   },
   {
-    name: "CompuFenix",
+    name: "Restaurant Waitlist",
     color: "#6b4519",
     tone: "#a06c2c",
-    client: "Academic project",
-    description: "Online computer store with PayPal payments",
+    client: "Technical challenge",
+    description: "Diners follow their place in line live",
     details:
-      "Built a full-stack e-commerce platform with JWT authentication and PayPal integration, covering product management, cart and transaction handling.",
+      "Diners join from their phones and see their place in line change live over WebSockets. The host reorders the line, calls the next party and sees who is on the way. Each position is calculated from the line instead of stored, so the two never disagree.",
     impact:
-      "A complete purchase flow, from catalog to payment, with authentication that protects user data.",
-    tech: ["React", "Node.js", "Express", "MySQL", "JWT", "PayPal API"],
-    cover: "compufenix.webp",
-    focus: "50% 60%",
+      "The whole flow works, from joining the line to the daily report, and starts with a single Docker command. The WhatsApp notice is simulated.",
+    tech: ["React", "TypeScript", "FastAPI", "WebSockets", "SQLite", "Docker"],
+    cover: "waitlist.webp",
+    focus: "50% 45%",
     coverAlt:
-      "Laptop showing the CompuFenix store, surrounded by parcels",
-    desktop: "ecommerce_desktop.webp",
-    mobile: "ecommerce_mobile.webp",
-    link: {
-      label: "Visit the store",
-      href: "https://ecomerce-five-lilac.vercel.app",
-    },
+      "Restaurant table set for two with a number card, behind a velvet rope",
+    desktop: "waitlist_desktop.webp",
+    mobile: "waitlist_mobile.webp",
+    note: "No public demo",
   },
   {
     name: "SumaiMail",
     color: "#38265c",
     tone: "#553f80",
     client: "Personal project",
-    description: "AI email classifier that sorts your inbox with an LLM",
+    description: "Gmail client that finds emails when you ask in plain words",
     details:
-      "Developed an email client that classifies messages using large language models. A FastAPI backend with Redis caching keeps response times low, and the application is containerized with Docker.",
+      "You ask for an email the way you would ask a person, and a language model turns the question into filters. If it fails, the search falls back to comparing meaning. New emails are sorted by how close they are to examples you choose, and slow AI work runs in background queues so the inbox stays usable.",
     impact:
-      "Messages arrive already categorized, and caching avoids repeating work on the model.",
-    tech: ["React", "FastAPI", "Redis", "Docker", "LLMs"],
+      "The AI models run locally, so searching and sorting do not depend on a paid AI service.",
+    tech: ["React", "FastAPI", "PostgreSQL", "pgvector", "Redis", "Ollama", "Docker"],
     cover: "sumaimail.webp",
     focus: "50% 100%",
     coverAlt:
