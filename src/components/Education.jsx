@@ -7,10 +7,14 @@ export default function Education() {
         <div className="lg:col-span-6">
           <Title>Education</Title>
           <h3 className="mt-8 text-xl font-semibold">
-            Bachelor&apos;s Degree in Computer Engineering
+            Bachelor of Science in Informatics and Systems
           </h3>
           <p className="mt-1 text-soft">
-            Universidad Nacional Jorge Basadre Grohmann, class of 2025
+            Universidad Nacional Jorge Basadre Grohmann, 2021 – 2025
+          </p>
+          <p className="mt-1 text-soft">
+            Degree awarded in July 2026 and registered with SUNEDU, Peru&apos;s
+            higher education authority
           </p>
           <p className="mt-4 max-w-lg leading-relaxed text-soft">
             Specialized in software engineering and distributed systems, and

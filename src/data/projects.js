@@ -74,7 +74,7 @@ export const projects = [
     details:
       "Diners join from their phones and see their place in line change live over WebSockets. The host reorders the line, calls the next party and sees who is on the way. Each position is calculated from the line instead of stored, so the two never disagree.",
     impact:
-      "The whole flow works, from joining the line to the daily report, and starts with a single Docker command. The WhatsApp notice is simulated.",
+      "The whole flow works, from joining the line to the daily report. The demo adds a floor plan, waits estimated from when tables free up, and an automatic host. It runs in your browser with a simulated server.",
     tech: ["React", "TypeScript", "FastAPI", "WebSockets", "SQLite", "Docker"],
     cover: "waitlist.webp",
     focus: "50% 45%",
@@ -82,12 +82,12 @@ export const projects = [
       "Restaurant table set for two with a number card, behind a velvet rope",
     desktop: "waitlist_desktop.webp",
     mobile: "waitlist_mobile.webp",
-    note: "No public demo",
+    link: { label: "Try the demo", href: "https://brandoncq.github.io/Waitlist/" },
   },
   {
     name: "SumaiMail",
-    color: "#38265c",
-    tone: "#553f80",
+    color: "#1f3766",
+    tone: "#3a5f9c",
     client: "Personal project",
     description: "Gmail client that finds emails when you ask in plain words",
     details:
@@ -96,9 +96,9 @@ export const projects = [
       "The AI models run locally, so searching and sorting do not depend on a paid AI service.",
     tech: ["React", "FastAPI", "PostgreSQL", "pgvector", "Redis", "Ollama", "Docker"],
     cover: "sumaimail.webp",
-    focus: "50% 100%",
+    focus: "60% 45%",
     coverAlt:
-      "Envelopes sorted into shelves with colored labels",
+      "Blue filing cabinet with an open drawer and one envelope standing out",
     desktop: "sumaimail_desktop.webp",
     mobile: "sumaimail_mobile.webp",
   },
